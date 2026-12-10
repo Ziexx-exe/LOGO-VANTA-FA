@@ -275,8 +275,8 @@ end)
 -- ------------------------------------------------------------
 -- Sélection de personnage
 -- ------------------------------------------------------------
-RegisterNetEvent('aurora:server:characterSelected', function(characterId)
-    local source = source
+RegisterNetEvent('aurora:server:characterSelected', function(characterId, forcedSource)
+    local source = forcedSource or source
     if Players[source] then return end
     local license = GetIdentifier(source)
     MySQL.single('SELECT c.*, p.id AS pid FROM characters c JOIN players p ON p.id = c.player_id WHERE c.id = ? AND p.license = ?', { characterId, license }, function(character)

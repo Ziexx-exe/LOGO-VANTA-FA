@@ -67,9 +67,27 @@ exports['core-contextmenu']:Open({ items = { {label='Fouiller', event='police:se
 | TAB | Inventaire |
 | T | Chat |
 | F1 | Téléphone |
-| F4 | Menu administration (permis requis) |
-| F5 | Menu joueur |
+| F4 | Menu staff navigable aux flèches (permis requis) — F4 une 2e fois : arrêter un spectate |
+| F5 | Menu joueur navigable aux flèches |
 | L | Verrouiller / déverrouiller le véhicule |
+
+### Moteur de menus `core-menu`
+
+Tous les menus F4/F5 utilisent **AURORA Menu Engine** (`resources/[core]/core-menu`) : navigation **▲▼◀▶**, `Entrée` pour valider, `Retour arrière` pour fermer, panneau de description contextuel, listes/sliders/toggles intégrés. Pour créer un menu dans une autre ressource :
+
+```lua
+exports['core-menu']:Open({
+    title = 'Mon Menu',
+    kicker = 'AURORA',
+    subtitle = 'Sous-titre',
+    items = {
+        { id = 'action', label = 'Mon action', icon = '✦', desc = 'Description affichée à droite.' },
+        { id = 'choix', label = 'Un choix', icon = '◆', type = 'list', values = { 'Option A', 'Option B' }, index = 0, keepOpen = true },
+    },
+    onSelect = function(item, value) print(item.id, value) end,
+    onChange = function(item, value, index) end,
+})
+```
 
 ## Sécurité
 

@@ -61,7 +61,7 @@ RegisterNetEvent('aurora:admin:action', function(action, targetId, value)
 
     if action == 'kick' then
         if not Guard(src, 'admin.kick') then return end
-        DropPlayer(targetId, ('Kické par %s — %s'):format(staff:GetName(), tostring(value or '')))
+        DropPlayer(targetId, ('Kické par %s — %s'):format(staff:GetName(), tostring(type(value) == 'table' and value.reason or value or '')))
         AdminLog(staff:GetName(), src, 'Kick', targetName, targetLicense, value)
 
     elseif action == 'ban' then
@@ -144,9 +144,13 @@ RegisterNetEvent('aurora:admin:action', function(action, targetId, value)
     end
 end)
 
-RegisterNetEvent('aurora:admin:sanctions', function(license)
+RegisterNetEvent('aurora:admin:sanctions', function(target)
     local src = source
     if not Guard(src, 'admin.warn') then return end
+    local license = target
+    if type(target) == 'number' then
+        license = exports['core-framework']:GetIdentifier(target) or '—'
+    end
     local rows = MySQL.query.await('SELECT type, reason, staff, expires_at, created_at FROM sanctions WHERE license = ? ORDER BY id DESC LIMIT 25', { license })
     TriggerClientEvent('aurora:admin:sanctionsData', src, rows or {})
 end)

@@ -20,6 +20,9 @@ window.addEventListener('message', (e) => {
     document.getElementById('admin').classList.remove('hidden');
   } else if (action === 'sanctions') {
     renderSanctions(data || []);
+  } else if (action === 'closeSpectate') {
+    const ov = document.getElementById('a-spectate-overlay');
+    if (ov) ov.classList.add('hidden');
   }
 });
 

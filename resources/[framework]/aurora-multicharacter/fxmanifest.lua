@@ -9,4 +9,4 @@ files { 'html/index.html', 'html/ui.css', 'html/app.js' }
 client_script 'client.lua'
 server_script '@oxmysql/lib/MySQL.lua'
 server_script 'server.lua'
-shared_script '../../[core]/core-framework/shared/config.lua'
+shared_script '@core-framework/shared/config.lua'
