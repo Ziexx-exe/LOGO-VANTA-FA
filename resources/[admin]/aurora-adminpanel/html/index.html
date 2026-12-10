@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="admin" class="hidden fade-in">
+  <div class="panel admin-panel slide-in">
+    <div class="header">
+      <div class="accent-dot"></div>
+      <div><div class="title">AURORA — Administration</div><div class="subtitle" id="a-count">—</div></div>
+      <button class="btn ghost" id="a-close" style="margin-left:auto">Fermer</button>
+    </div>
+    <div class="a-body">
+      <div class="a-playerlist" id="a-list"></div>
+      <div class="a-detail" id="a-detail">
+        <div class="a-placeholder">Sélectionne un joueur</div>
+      </div>
+    </div>
+    <div class="a-sanctions hidden" id="a-sanctions-panel">
+      <div class="a-col-title">Historique des sanctions</div>
+      <div class="a-list" id="a-sanctions"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

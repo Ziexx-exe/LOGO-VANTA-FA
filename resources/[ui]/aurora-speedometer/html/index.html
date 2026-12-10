@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="speedo" class="hidden">
+  <div class="speedo-panel">
+    <div class="speed-row"><span id="s-value">0</span><span class="unit">km/h</span><span class="gear" id="s-gear">N</span></div>
+    <div class="gauges">
+      <div class="gauge"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg><div class="track"><span id="s-fuel" style="width:100%"></span></div><small>Carburant</small></div>
+      <div class="gauge"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4l-6 6a1.5 1.5 0 002.1 2.1l6-6a4 4 0 005.4-5.4l-2.4 2.4-2.1-2.1z"/></svg><div class="track"><span id="s-engine" style="width:100%"></span></div><small>Moteur</small></div>
+    </div>
+    <div class="lock-state" id="s-lock">🔓</div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

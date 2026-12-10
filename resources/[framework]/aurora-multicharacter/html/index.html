@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="chars" class="hidden fade-in">
+  <div class="chars-wrap">
+    <div class="brand"><div class="accent-dot"></div>AURORA</div>
+    <div class="chars-title">Mes personnages</div>
+    <div class="chars-grid" id="grid"></div>
+    <button class="btn ghost" id="btn-create">+ Créer un personnage</button>
+  </div>
+  <div id="create-modal" class="modal hidden">
+    <div class="panel create-panel slide-in">
+      <div class="header"><div class="accent-dot"></div><div class="title">Nouveau personnage</div></div>
+      <div class="body">
+        <input class="input" id="f-first" placeholder="Prénom" maxlength="32">
+        <input class="input" id="f-last" placeholder="Nom" maxlength="32">
+        <input class="input" id="f-dob" placeholder="Date de naissance (AAAA-MM-JJ)" maxlength="10">
+        <input class="input" id="f-height" type="number" placeholder="Taille (cm)" min="140" max="220">
+        <div class="sex-row">
+          <button class="btn ghost sex-btn active" data-sex="m">Homme</button>
+          <button class="btn ghost sex-btn" data-sex="f">Femme</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-save">Créer</button>
+          <button class="btn ghost" id="btn-cancel">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

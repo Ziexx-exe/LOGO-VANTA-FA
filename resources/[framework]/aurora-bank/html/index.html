@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="bank" class="hidden fade-in">
+  <div class="panel bank-panel slide-in">
+    <div class="header">
+      <div class="accent-dot"></div>
+      <div><div class="title">AURORA Bank</div><div class="subtitle">Compte personnel</div></div>
+      <div class="balance"><span id="b-balance">0</span><small>solde</small></div>
+    </div>
+    <div class="body">
+      <div class="b-actions">
+        <div class="b-action">
+          <input class="input" id="b-deposit" type="number" placeholder="Montant à déposer">
+          <button class="btn" id="btn-deposit">Déposer</button>
+        </div>
+        <div class="b-action">
+          <input class="input" id="b-withdraw" type="number" placeholder="Montant à retirer">
+          <button class="btn" id="btn-withdraw">Retirer</button>
+        </div>
+        <div class="b-action">
+          <input class="input" id="b-transfer" type="number" placeholder="Montant à virer">
+          <button class="btn" id="btn-transfer">Virement</button>
+        </div>
+      </div>
+      <div class="b-cols">
+        <div class="b-col">
+          <div class="b-col-title">Factures</div>
+          <div id="b-bills" class="b-list"></div>
+        </div>
+        <div class="b-col">
+          <div class="b-col-title">Historique</div>
+          <div id="b-history" class="b-list"></div>
+        </div>
+      </div>
+      <div class="footer-actions"><button class="btn ghost" id="b-close">Fermer</button></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

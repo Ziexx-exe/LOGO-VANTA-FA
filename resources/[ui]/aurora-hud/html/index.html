@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="hud">
+  <div class="hud-left">
+    <div class="hud-vitals">
+      <div class="vital"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg><div class="bar"><span id="v-health" style="width:100%"></span></div></div>
+      <div class="vital"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6z"/></svg><div class="bar"><span id="v-armor" style="width:0%"></span></div></div>
+      <div class="vital"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg><div class="bar"><span id="v-stamina" style="width:100%"></span></div></div>
+    </div>
+  </div>
+  <div class="hud-right">
+    <div class="money-row"><span class="label">Espèces</span><span id="m-cash">$0</span></div>
+    <div class="money-row bank"><span class="label">Banque</span><span id="m-bank">$0</span></div>
+    <div class="hud-identity" id="identity"><span id="i-name">—</span><span id="i-job">—</span></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
