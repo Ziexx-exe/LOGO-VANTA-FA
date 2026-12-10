@@ -25,8 +25,18 @@ aurora-base/
 ## Installation
 
 1. **Prérequis** : serveur FiveM (artifact récent), **oxmysql**, MariaDB/MySQL.
-2. Crée la base : `mysql -u root -p < sql/install.sql`
-3. Copie `resources/` dans ton serveur, mets `server.cfg` à la racine et remplace les `<CHANGE_ME_*>`.
+2. **Base de données avec XAMPP** :
+   - Lance **XAMPP Control Panel** → démarre **Apache** et **MySQL**
+   - Ouvre [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
+   - Onglet **« Importer »** → choisis `sql/install.sql` → **« Exécuter »**
+   - Le fichier crée lui-même la base `aurora_base` et toutes ses tables (aucune manipulation manuelle nécessaire)
+   - Identifiants MySQL par défaut sous XAMPP : utilisateur `root`, mot de passe **vide**
+   - En ligne de commande (alternative) : `C:\xampp\mysql\bin\mysql.exe -u root < sql/install.sql`
+3. Copie `resources/` dans ton serveur, mets `server.cfg` à la racine et remplace les `<CHANGE_ME_*>` :
+   - `sv_licenseKey` : ta clé gratuite sur [keymaster.fivem.net](https://keymaster.fivem.net) (obligatoire, sans elle le serveur ne démarre pas)
+   - `mysql_connection_string` : identifiants MySQL — sous XAMPP, `mysql://root:@localhost/aurora_base?charset=utf8mb4` (root + mot de passe vide)
+   - `steam_webApiKey` : clé Steam sur [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey)
+   - webhooks Discord : `resources/[core]/core-logs/config.lua`
 4. Configure les webhooks Discord dans `resources/[core]/core-logs/config.lua` (côté serveur uniquement, jamais exposés au client).
 5. Démarre le serveur. La base OneSync Infinity est déjà configurée.
 

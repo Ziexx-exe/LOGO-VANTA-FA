@@ -2,8 +2,8 @@
 -- AURORA BASE — Base de données complète
 -- Compatible MySQL / MariaDB, utf8mb4
 -- ============================================================
-CREATE DATABASE IF NOT EXISTS `aurora` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `aurora`;
+CREATE DATABASE IF NOT EXISTS `aurora_base` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `aurora_base`;
 
 -- ------------------------------------------------------------
 -- Comptes (licence = identifiant permanent du joueur)
