@@ -1,0 +1,89 @@
+/* AURORA BASE — Design System (partagé par toutes les interfaces NUI) */
+:root {
+  --accent: #7c5cff;
+  --accent-hover: #937bff;
+  --bg: rgba(16, 16, 22, 0.92);
+  --bg-solid: #101016;
+  --surface: rgba(30, 30, 42, 0.75);
+  --surface-hover: rgba(44, 44, 62, 0.85);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f0f0f5;
+  --text-dim: #9a9aac;
+  --success: #2ed573;
+  --error: #ff4757;
+  --warning: #ffa502;
+  --info: #4a9eff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --blur: blur(18px) saturate(140%);
+  --font: 'Inter', 'Segoe UI', sans-serif;
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+body { font-family: var(--font); color: var(--text); background: transparent; overflow: hidden; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+.panel {
+  background: var(--bg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  padding: 10px 18px; border-radius: var(--radius-sm);
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 14px; font-weight: 600;
+  transition: var(--transition);
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn.ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.btn.ghost:hover { background: var(--surface-hover); }
+.btn.danger { background: var(--error); }
+.input {
+  width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font); font-size: 14px; outline: none;
+  transition: var(--transition);
+}
+.input:focus { border-color: var(--accent); background: var(--surface-hover); }
+.header { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.header .title { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+.header .subtitle { font-size: 12px; color: var(--text-dim); }
+.accent-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes slideOut { to { opacity: 0; transform: translateY(-8px) scale(0.97); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fadeIn 0.2s ease; }
+.slide-in { animation: slideIn 0.25s cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+/* --- Multicharactère AURORA --- */
+#chars { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(16,16,22,0.5), rgba(10,10,14,0.85)); z-index: 990; }
+#chars.hidden { display: none; }
+.chars-wrap { width: 640px; text-align: center; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: 6px; margin-bottom: 6px; }
+.chars-title { color: var(--text-dim); font-size: 13px; margin-bottom: 26px; }
+.chars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.char-card {
+  background: var(--bg); backdrop-filter: var(--blur); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 14px; cursor: pointer; transition: var(--transition);
+}
+.char-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 0 30px rgba(124,92,255,0.25); }
+.char-card .name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.char-card .meta { font-size: 11.5px; color: var(--text-dim); }
+.char-card.empty { border-style: dashed; opacity: 0.5; display: flex; align-items: center; justify-content: center; min-height: 90px; }
+.char-card .delete { margin-top: 8px; font-size: 10.5px; color: var(--error); opacity: 0; transition: var(--transition); }
+.char-card:hover .delete { opacity: 1; }
+.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); z-index: 995; }
+.modal.hidden { display: none; }
+.create-panel { width: 400px; }
+.create-panel .body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.sex-row { display: flex; gap: 10px; }
+.sex-row .btn { flex: 1; }
+.sex-btn.active { background: var(--accent); color: #fff; }
+.create-panel .actions { display: flex; gap: 10px; margin-top: 4px; }
+.create-panel .actions .btn { flex: 1; }

@@ -1,0 +1,10 @@
+fx_version 'cerulean'
+game 'gta5'
+author 'AURORA'
+description 'AURORA Framework — noyau (joueurs, argent, métiers, permissions)'
+version '1.0.0'
+
+shared_script 'shared/config.lua'
+server_script '@oxmysql/lib/MySQL.lua'
+server_script 'server/main.lua'
+client_script 'client/main.lua'

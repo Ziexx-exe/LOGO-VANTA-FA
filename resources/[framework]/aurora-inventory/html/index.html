@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="inv" class="hidden fade-in">
+  <div class="inv-wrap">
+    <div class="panel inv-panel">
+      <div class="header">
+        <div class="accent-dot"></div>
+        <div><div class="title" id="inv-title">Inventaire</div><div class="subtitle">Clic droit : utiliser — Double-clic : déposer</div></div>
+      </div>
+      <div class="grid" id="player-grid"></div>
+    </div>
+    <div class="panel inv-panel other hidden" id="other-panel">
+      <div class="header">
+        <div class="accent-dot"></div>
+        <div><div class="title" id="other-title">Coffre</div><div class="subtitle">Double-clic : reprendre</div></div>
+      </div>
+      <div class="grid" id="other-grid"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

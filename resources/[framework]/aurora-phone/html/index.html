@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
+<body>
+<div id="phone" class="hidden fade-in">
+  <div class="phone-body panel slide-in">
+    <div class="phone-top"><div class="accent-dot"></div><span id="p-number">—</span><button class="btn ghost" id="p-close">✕</button></div>
+    <div class="phone-tabs">
+      <button class="p-tab active" data-tab="msgs">Messages</button>
+      <button class="p-tab" data-tab="contacts">Contacts</button>
+    </div>
+    <div class="phone-content" id="tab-msgs">
+      <div class="p-msg-form">
+        <input class="input" id="p-to" placeholder="Numéro" maxlength="12">
+        <input class="input" id="p-text" placeholder="Message" maxlength="512">
+        <button class="btn" id="p-send">Envoyer</button>
+      </div>
+      <div class="p-list" id="p-messages"></div>
+    </div>
+    <div class="phone-content hidden" id="tab-contacts">
+      <div class="p-msg-form">
+        <input class="input" id="p-cname" placeholder="Nom" maxlength="64">
+        <input class="input" id="p-cnumber" placeholder="Numéro" maxlength="12">
+        <button class="btn" id="p-addcontact">Ajouter</button>
+      </div>
+      <div class="p-list" id="p-contacts"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
