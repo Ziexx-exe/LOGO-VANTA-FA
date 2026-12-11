@@ -9,6 +9,10 @@ local Items = {} -- catalogue
 local function OwnerForCharacter(characterId) return ('char:%d'):format(characterId) end
 
 local function LoadItems()
+    if not MySQL then
+        print('^1[aurora-inventory] MySQL est nil : le resource oxmysql est absent ou non démarré. Installe oxmysql et garde `ensure oxmysql` avant `ensure [framework]` dans server.cfg.^0')
+        return
+    end
     local rows = MySQL.query.await('SELECT name, label, weight, stackable, usable FROM items')
     for _, row in ipairs(rows or {}) do
         Items[row.name] = row

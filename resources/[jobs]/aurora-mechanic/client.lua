@@ -2,7 +2,7 @@
 -- AURORA Mechanic — Client
 -- ============================================================
 
-local Garage = { coords = vector3(-347.3, -133.4, 39.0), label = 'Benny's' }
+local Garage = { coords = vector3(-347.3, -133.4, 39.0), label = "Benny's" }
 
 exports['core-contextmenu']:RegisterProvider(function(target)
     local data = exports['core-framework']:GetPlayerData()
