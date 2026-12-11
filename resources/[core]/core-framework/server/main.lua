@@ -234,7 +234,7 @@ AddEventHandler('playerConnecting', function(name, setKickReason, deferrals)
     end
     MySQL.single('SELECT type, reason, expires_at FROM sanctions WHERE license = ? AND type = "ban" AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id DESC LIMIT 1', { license }, function(row)
         if row then
-            local expiry = row.expires_at and ('jusqu''au ' .. tostring(row.expires_at)) or 'définitif'
+            local expiry = row.expires_at and ("jusqu'au " .. tostring(row.expires_at)) or 'définitif'
             deferrals.done(('Banni (%s) — Raison : %s'):format(expiry, row.reason or 'non précisée'))
             exports['core-logs']:Log('admin', {
                 title = 'Tentative de connexion bannie',
@@ -394,6 +394,23 @@ RegisterCommand('id', function(source)
         name = p:GetName(), dob = p.dob, sex = p.sex, job = p:GetJob().label, characterId = p.characterId,
     })
 end, false)
+
+-- Groupes déclarés depuis server.cfg (console uniquement)
+RegisterCommand('add_aurora_group', function(source, _, _, rawArgs)
+    if source ~= 0 then return end
+    local group = rawArgs[1]
+    local label = rawArgs[2]
+    if not group or not label then
+        print('^3Usage : add_aurora_group <groupe> <libellé>^0')
+        return
+    end
+    if not Config.Groups[group] then
+        Config.Groups[group] = { label = label, permissions = {} }
+    else
+        Config.Groups[group].label = label
+    end
+    print(('^2[core-framework] Groupe "%s" (%s) enregistré.^0'):format(group, label))
+end, true)
 
 -- Utilitaire : nombre de joueurs avec un métier
 exports('CountJobPlayers', function(job)
