@@ -3,8 +3,6 @@
 -- Zones d'activité (E pour agir, progression, animations)
 -- ============================================================
 
-local Activities = exports['aurora-activities']:GetActivities()
-
 CreateThread(function()
     while true do
         local sleep = 900
