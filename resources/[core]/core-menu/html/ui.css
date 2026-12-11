@@ -49,7 +49,14 @@ body { font-family: var(--font); color: var(--text); background: transparent; ov
   overflow: hidden;
 }
 
-.am-head { position: relative; padding: 26px 26px 20px; overflow: hidden; }
+.am-head {
+  position: relative; padding: 26px 26px 20px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), transparent 55%);
+}
+.am-head::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.6), rgba(124, 92, 255, 0.05));
+}
 .am-head-glow {
   position: absolute; top: -70px; left: -40px; width: 220px; height: 160px;
   background: radial-gradient(closest-side, rgba(124, 92, 255, 0.35), transparent);
@@ -64,6 +71,17 @@ body { font-family: var(--font); color: var(--text); background: transparent; ov
   text-transform: uppercase;
 }
 .am-subtitle { font-size: 12px; color: var(--text-dim); margin-top: 6px; letter-spacing: 0.4px; }
+.am-crumb {
+  display: none; font-family: var(--mono); font-size: 9px; letter-spacing: 2px;
+  color: var(--accent); margin-top: 8px; text-transform: uppercase; opacity: 0.85;
+}
+.am-badge {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 20px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 1px;
+  background: rgba(124, 92, 255, 0.2); color: var(--accent-hover);
+  border: 1px solid rgba(124, 92, 255, 0.4);
+}
+.am-chev { color: var(--accent); font-size: 18px; font-weight: 700; flex-shrink: 0; }
 
 /* ---------- Items ---------- */
 .am-items { flex: 1; overflow-y: auto; padding: 6px 14px 14px; position: relative; }
@@ -75,7 +93,9 @@ body { font-family: var(--font); color: var(--text); background: transparent; ov
   padding: 11px 14px; margin: 3px 0; border-radius: 12px;
   border: 1px solid transparent; cursor: pointer;
   transition: var(--transition);
+  animation: amItemIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+@keyframes amItemIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
 .am-item .am-idx {
   font-family: var(--mono); font-size: 10px; color: var(--text-dim);
   width: 20px; text-align: right; flex-shrink: 0; letter-spacing: 1px;

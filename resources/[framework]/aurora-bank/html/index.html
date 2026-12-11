@@ -3,39 +3,71 @@
 <head><meta charset="UTF-8"><link rel="stylesheet" href="ui.css"></head>
 <body>
 <div id="bank" class="hidden fade-in">
-  <div class="panel bank-panel slide-in">
-    <div class="header">
-      <div class="accent-dot"></div>
-      <div><div class="title">AURORA Bank</div><div class="subtitle">Compte personnel</div></div>
-      <div class="balance"><span id="b-balance">0</span><small>solde</small></div>
-    </div>
-    <div class="body">
-      <div class="b-actions">
-        <div class="b-action">
-          <input class="input" id="b-deposit" type="number" placeholder="Montant à déposer">
-          <button class="btn" id="btn-deposit">Déposer</button>
-        </div>
-        <div class="b-action">
-          <input class="input" id="b-withdraw" type="number" placeholder="Montant à retirer">
-          <button class="btn" id="btn-withdraw">Retirer</button>
-        </div>
-        <div class="b-action">
-          <input class="input" id="b-transfer" type="number" placeholder="Montant à virer">
-          <button class="btn" id="btn-transfer">Virement</button>
-        </div>
+  <div class="bk-shell slide-in">
+
+    <aside class="bk-side">
+      <div class="bk-brand">
+        <div class="bk-logo">A</div>
+        <div><div class="bk-name">AURORA BANK</div><div class="bk-tag">Banque personnelle</div></div>
       </div>
-      <div class="b-cols">
-        <div class="b-col">
-          <div class="b-col-title">Factures</div>
-          <div id="b-bills" class="b-list"></div>
-        </div>
-        <div class="b-col">
-          <div class="b-col-title">Historique</div>
-          <div id="b-history" class="b-list"></div>
-        </div>
+      <nav class="bk-nav">
+        <div class="bk-nav-item active" data-tab="overview">Aperçu</div>
+        <div class="bk-nav-item" data-tab="history">Opérations <span class="bk-count" id="bk-count-hist">0</span></div>
+        <div class="bk-nav-item" data-tab="bills">Factures <span class="bk-count warn" id="bk-count-bills">0</span></div>
+      </nav>
+      <div class="bk-side-foot">
+        <button class="btn ghost" id="b-close">Fermer (Échap)</button>
       </div>
-      <div class="footer-actions"><button class="btn ghost" id="b-close">Fermer</button></div>
-    </div>
+    </aside>
+
+    <main class="bk-main">
+      <section class="bk-tab active" id="tab-overview">
+        <div class="bk-hero">
+          <div class="bk-hero-glow"></div>
+          <div class="bk-hero-label">Solde du compte</div>
+          <div class="bk-hero-balance" id="b-balance">0</div>
+          <div class="bk-hero-row">
+            <div class="bk-chip"><span class="bk-chip-label">Liquide</span><span id="bk-cash">0</span></div>
+            <div class="bk-chip"><span class="bk-chip-label">Factures</span><span id="bk-bills-total">0</span></div>
+          </div>
+        </div>
+
+        <div class="bk-actions">
+          <div class="bk-action">
+            <div class="bk-action-label">Déposer du liquide</div>
+            <div class="bk-action-row">
+              <input class="input" id="b-deposit" type="number" placeholder="Montant">
+              <button class="btn" id="btn-deposit">Déposer</button>
+            </div>
+          </div>
+          <div class="bk-action">
+            <div class="bk-action-label">Retirer en espèces</div>
+            <div class="bk-action-row">
+              <input class="input" id="b-withdraw" type="number" placeholder="Montant">
+              <button class="btn ghost" id="btn-withdraw">Retirer</button>
+            </div>
+          </div>
+          <div class="bk-action">
+            <div class="bk-action-label">Virement à un joueur</div>
+            <div class="bk-action-row">
+              <input class="input" id="b-transfer" type="number" placeholder="Montant">
+              <button class="btn ghost" id="btn-transfer">Virer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bk-tab" id="tab-history">
+        <div class="bk-tab-title">Dernières opérations</div>
+        <div id="b-history" class="bk-list"></div>
+      </section>
+
+      <section class="bk-tab" id="tab-bills">
+        <div class="bk-tab-title">Factures en attente</div>
+        <div id="b-bills" class="bk-list"></div>
+      </section>
+    </main>
+
   </div>
 </div>
 <script src="app.js"></script>

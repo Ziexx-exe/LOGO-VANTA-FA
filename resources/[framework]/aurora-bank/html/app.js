@@ -9,8 +9,14 @@ function post(name, data = {}) {
 }
 
 const typeLabels = {
-  deposit: 'Dépôt', withdraw: 'Retrait', transfer: 'Virement',
-  salary: 'Salaire', bill: 'Facture', purchase: 'Achat', sale: 'Vente', other: 'Opération',
+  deposit: { label: 'Dépôt', icon: '⬇' },
+  withdraw: { label: 'Retrait', icon: '⬆' },
+  transfer: { label: 'Virement', icon: '⇄' },
+  salary: { label: 'Salaire', icon: '💼' },
+  bill: { label: 'Facture', icon: '🧾' },
+  purchase: { label: 'Achat', icon: '🛒' },
+  sale: { label: 'Vente', icon: '🤝' },
+  other: { label: 'Opération', icon: '✦' },
 };
 
 window.addEventListener('message', (e) => {
@@ -18,50 +24,83 @@ window.addEventListener('message', (e) => {
   if (action === 'show') {
     bankData = data;
     document.getElementById('b-balance').textContent = format(data.balance || 0);
+    document.getElementById('bk-cash').textContent = format(data.cash || 0);
     render();
     document.getElementById('bank').classList.remove('hidden');
+    switchTab('overview');
   }
 });
 
-function render() {
-  const bills = document.getElementById('b-bills');
-  bills.innerHTML = (bankData.bills || []).length === 0
-    ? '<div class="b-row"><small>Aucune facture impayée</small></div>'
-    : '';
-  (bankData.bills || []).forEach((b) => {
-    const el = document.createElement('div');
-    el.className = 'b-row';
-    el.innerHTML = `<div>${escapeHtml(b.sender_name)}<br><small>${escapeHtml(b.reason || '')}</small></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="amount neg">${format(b.amount)}</span>
-      <button class="btn">Payer</button></div>`;
-    el.querySelector('button').addEventListener('click', () => post('payBill', { id: b.id }));
-    bills.appendChild(el);
+/* Onglets */
+function switchTab(name) {
+  document.querySelectorAll('.bk-nav-item').forEach((el) => {
+    el.classList.toggle('active', el.dataset.tab === name);
   });
-  const hist = document.getElementById('b-history');
-  hist.innerHTML = (bankData.history || []).length === 0
-    ? '<div class="b-row"><small>Aucune opération</small></div>'
-    : '';
-  (bankData.history || []).forEach((t) => {
+  document.querySelectorAll('.bk-tab').forEach((el) => {
+    el.classList.toggle('active', el.id === 'tab-' + name);
+  });
+}
+document.querySelectorAll('.bk-nav-item').forEach((el) => {
+  el.addEventListener('click', () => switchTab(el.dataset.tab));
+});
+
+function render() {
+  const bills = bankData.bills || [];
+  const hist = bankData.history || [];
+
+  document.getElementById('bk-count-hist').textContent = hist.length;
+  document.getElementById('bk-count-bills').textContent = bills.length;
+  const billsTotal = bills.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+  document.getElementById('bk-bills-total').textContent = '-' + format(billsTotal);
+
+  const billsEl = document.getElementById('b-bills');
+  billsEl.innerHTML = bills.length === 0 ? '<div class="bk-empty">Aucune facture impayée 🎉</div>' : '';
+  bills.forEach((b) => {
     const el = document.createElement('div');
-    el.className = 'b-row';
-    const pos = t.amount >= 0;
-    el.innerHTML = `<div>${escapeHtml(t.label || typeLabels[t.type] || t.type)}<br><small>${escapeHtml(String(t.created_at || ''))}</small></div>
-      <span class="amount ${pos ? 'pos' : 'neg'}">${pos ? '+' : ''}${format(t.amount)}</span>`;
-    hist.appendChild(el);
+    el.className = 'bk-row';
+    el.innerHTML = `<div class="bk-ico">🧾</div>
+      <div class="bk-info">
+        <div class="bk-label">${escapeHtml(b.sender_name || 'Émetteur inconnu')}</div>
+        <div class="bk-date">${escapeHtml(b.reason || 'Sans motif')}</div>
+      </div>
+      <span class="bk-amount neg">-${format(b.amount)}</span>
+      <button class="btn">Payer</button>`;
+    el.querySelector('button').addEventListener('click', () => {
+      post('payBill', { id: b.id });
+      el.style.opacity = '0.4';
+      el.querySelector('button').disabled = true;
+    });
+    billsEl.appendChild(el);
+  });
+
+  const histEl = document.getElementById('b-history');
+  histEl.innerHTML = hist.length === 0 ? '<div class="bk-empty">Aucune opération pour le moment</div>' : '';
+  hist.forEach((t) => {
+    const meta = typeLabels[t.type] || typeLabels.other;
+    const pos = Number(t.amount) >= 0;
+    const el = document.createElement('div');
+    el.className = 'bk-row';
+    el.innerHTML = `<div class="bk-ico">${meta.icon}</div>
+      <div class="bk-info">
+        <div class="bk-label">${escapeHtml(t.label || meta.label)}</div>
+        <div class="bk-date">${escapeHtml(String(t.created_at || ''))}</div>
+      </div>
+      <span class="bk-amount ${pos ? 'pos' : 'neg'}">${pos ? '+' : '-'}${format(Math.abs(Number(t.amount) || 0))}</span>`;
+    histEl.appendChild(el);
   });
 }
 
 document.getElementById('btn-deposit').addEventListener('click', () => {
   const v = document.getElementById('b-deposit').value;
-  if (v) post('deposit', { amount: v });
+  if (v && Number(v) > 0) { post('deposit', { amount: v }); document.getElementById('b-deposit').value = ''; }
 });
 document.getElementById('btn-withdraw').addEventListener('click', () => {
   const v = document.getElementById('b-withdraw').value;
-  if (v) post('withdraw', { amount: v });
+  if (v && Number(v) > 0) { post('withdraw', { amount: v }); document.getElementById('b-withdraw').value = ''; }
 });
 document.getElementById('btn-transfer').addEventListener('click', () => {
   const v = document.getElementById('b-transfer').value;
-  if (v) post('transfer', { amount: v });
+  if (v && Number(v) > 0) { post('transfer', { amount: v }); document.getElementById('b-transfer').value = ''; }
 });
 document.getElementById('b-close').addEventListener('click', closeBank);
 document.addEventListener('keydown', (e) => {

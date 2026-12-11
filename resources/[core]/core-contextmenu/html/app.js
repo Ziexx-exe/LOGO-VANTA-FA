@@ -1,6 +1,10 @@
 const wrap = document.getElementById('ctx');
 const menu = document.getElementById('ctx-menu');
 
+let items = [];
+let index = -1;
+let soundOn = true;
+
 const ICONS = {
   id: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M14 9h4M14 13h4M5.5 17c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>',
@@ -22,15 +26,59 @@ function post(name, data = {}) {
   }).catch(() => {});
 }
 
+/* ---------- Sons générés ---------- */
+let audioCtx = null;
+function beep(freq, duration = 0.05, gain = 0.03) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(gain, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  } catch (e) { /* audio indisponible */ }
+}
+
+function selectableItems() {
+  const els = [...menu.querySelectorAll('.ctx-item')];
+  return els;
+}
+
+function setActive(idx, silent) {
+  const els = selectableItems();
+  if (els.length === 0) return;
+  index = ((idx % els.length) + els.length) % els.length;
+  els.forEach((el, i) => el.classList.toggle('active', i === index));
+  els[index].scrollIntoView({ block: 'nearest' });
+  if (!silent) beep(520, 0.04, 0.025);
+}
+
 window.addEventListener('message', (e) => {
   const { action, data } = e.data;
-  if (action === 'open') render(data.items || []);
-  else if (action === 'close') wrap.classList.add('hidden');
+  if (action === 'open') {
+    items = data.items || [];
+    soundOn = data.sound !== false;
+    render(items);
+    setActive(firstSelectable(), true);
+  } else if (action === 'close') {
+    wrap.classList.add('hidden');
+    index = -1;
+  }
 });
 
-function render(items) {
+function firstSelectable() {
+  const first = items.findIndex((it) => it.type !== 'header');
+  return first < 0 ? 0 : first;
+}
+
+function render(list) {
   menu.innerHTML = '';
-  items.forEach((item, index) => {
+  let selectableIdx = 0;
+  list.forEach((item, i) => {
     if (item.type === 'header') {
       const h = document.createElement('div');
       h.className = 'ctx-header';
@@ -39,24 +87,57 @@ function render(items) {
       return;
     }
     const el = document.createElement('div');
-    el.className = 'ctx-item';
-    el.style.animation = `slideIn 0.2s ${index * 0.03}s cubic-bezier(0.34, 1.4, 0.64, 1) both`;
+    el.className = 'ctx-item' + (item.danger ? ' danger' : '');
+    el.dataset.idx = i;
+    el.style.animation = `slideIn 0.2s ${i * 0.03}s cubic-bezier(0.34, 1.4, 0.64, 1) both`;
     el.innerHTML = `${ICONS[item.icon] || ICONS.info}<span>${escapeHtml(item.label)}</span>`;
-    el.addEventListener('click', () => {
-      post('select', { item });
-      wrap.classList.add('hidden');
-    });
-    el.addEventListener('mouseenter', () => post('hover'));
+    el.addEventListener('click', () => choose(i));
+    el.addEventListener('mouseenter', () => { setActive(selectableIdx); });
+    el.addEventListener('mouseleave', () => {});
+    el._selectableIdx = selectableIdx;
+    selectableIdx++;
     menu.appendChild(el);
   });
   wrap.classList.remove('hidden');
 }
 
+function choose(i) {
+  const item = items[i];
+  if (!item || item.type === 'header') return;
+  beep(620, 0.06, 0.045);
+  setTimeout(() => beep(880, 0.08, 0.04), 50);
+  post('select', { item });
+  wrap.classList.add('hidden');
+  index = -1;
+}
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    post('close');
-    wrap.classList.add('hidden');
+  if (wrap.classList.contains('hidden')) return;
+  const els = selectableItems();
+  switch (e.key) {
+    case 'ArrowUp':
+      setActive(index < 0 ? els.length - 1 : index - 1);
+      break;
+    case 'ArrowDown':
+      setActive(index < 0 ? 0 : index + 1);
+      break;
+    case 'Enter': {
+      if (index < 0) return;
+      const el = els[index];
+      if (el) choose(parseInt(el.dataset.idx, 10));
+      break;
+    }
+    case 'Backspace':
+    case 'Escape':
+      beep(340, 0.06, 0.03);
+      post('close');
+      wrap.classList.add('hidden');
+      index = -1;
+      break;
+    default:
+      return;
   }
+  e.preventDefault();
 });
 
 document.addEventListener('contextmenu', (e) => {

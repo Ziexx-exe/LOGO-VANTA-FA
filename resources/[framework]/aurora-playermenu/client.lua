@@ -18,16 +18,34 @@ local EMOTES = {
     { value = 'musique', label = 'Danser',    anim = { dict = 'anim@amb@nightclub@dancers@crowddance_groups@hi_intensity', name = 'hi_dance_facedj_17' } },
 }
 
+local function BuildEmoteItems()
+    local out = {}
+    for _, e in ipairs(EMOTES) do
+        out[#out + 1] = { id = 'playEmote', label = e.label, icon = '🎬', data = e.value, keepOpen = true, desc = 'Joue l\'animation « ' .. e.label .. ' ».' }
+    end
+    return out
+end
+
+local function PlayEmote(name)
+    for _, e in ipairs(EMOTES) do
+        if e.value == name then
+            currentEmote = e.value
+            ClearPedTasks(PlayerPedId())
+            RequestAnimDict(e.anim.dict)
+            local timeout = GetGameTimer() + 3000
+            while not HasAnimDictLoaded(e.anim.dict) and GetGameTimer() < timeout do Wait(10) end
+            if HasAnimDictLoaded(e.anim.dict) then
+                TaskPlayAnim(PlayerPedId(), e.anim.dict, e.anim.name, 8.0, -8.0, -1, 49, 0, false, false, false)
+            end
+            return
+        end
+    end
+end
+
 RegisterCommand('aurora_playermenu', function()
     if exports['core-menu']:IsOpen() then return end
     local data = exports['core-framework']:GetPlayerData()
     if not data then return end
-
-    local emoteValues, emoteIndex = {}, 0
-    for i, e in ipairs(EMOTES) do
-        emoteValues[#emoteValues + 1] = e.label
-        if e.value == currentEmote then emoteIndex = i - 1 end
-    end
 
     exports['core-menu']:Open({
         title = 'Menu Joueur',
@@ -41,7 +59,7 @@ RegisterCommand('aurora_playermenu', function()
             { id = 'giveMoney', label = 'Donner de l\'argent', icon = '💵', desc = 'Transfère du cash au joueur le plus proche (3 m maximum).' },
             { id = 'report',    label = 'Faire un report',     icon = '🛡️', desc = 'Envoie un message au staff. Utilise-le uniquement en cas de problème sérieux.' },
             { type = 'separator', label = 'Animations' },
-            { id = 'emote',     label = 'Jouer une animation', icon = '🎬', type = 'list', values = emoteValues, index = emoteIndex, keepOpen = true, desc = 'Choisis une animation avec ◀ ▶ puis valide avec Entrée.' },
+            { id = 'emotes',    label = 'Animations',          icon = '🎬', type = 'submenu', desc = 'Ouvre la liste des animations : saluer, fumer, boire, danser…', items = BuildEmoteItems() },
             { id = 'stopAnim',  label = 'Annuler l\'animation', icon = '✖', danger = true, desc = 'Stoppe immédiatement l\'animation en cours.' },
         },
         onSelect = function(item, value)
@@ -57,24 +75,8 @@ RegisterCommand('aurora_playermenu', function()
                 GiveMoneyNearby()
             elseif item.id == 'report' then
                 OpenReport()
-            elseif item.id == 'emote' then
-                for _, e in ipairs(EMOTES) do
-                    if e.label == value then
-                        currentEmote = e.value
-                        ClearPedTasks(PlayerPedId())
-                        RequestAnimDict(e.anim.dict)
-                        local timeout = GetGameTimer() + 3000
-                        while not HasAnimDictLoaded(e.anim.dict) and GetGameTimer() < timeout do Wait(10) end
-                        if HasAnimDictLoaded(e.anim.dict) then
-                            TaskPlayAnim(PlayerPedId(), e.anim.dict, e.anim.name, 8.0, -8.0, -1, 49, 0, false, false, false)
-                        end
-                        break
-                    end
-                end
-            elseif item.id == 'stopAnim' then
-                currentEmote = nil
-                ClearPedTasks(PlayerPedId())
-                StopAnimTask(PlayerPedId(), '', '', 1.0)
+            elseif item.id == 'playEmote' then
+                PlayEmote(item.data)
             end
         end,
     })

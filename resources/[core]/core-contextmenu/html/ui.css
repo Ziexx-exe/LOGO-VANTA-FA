@@ -80,6 +80,18 @@ body { font-family: var(--font); color: var(--text); background: transparent; ov
   border-radius: var(--radius-sm); cursor: pointer; font-size: 13.5px; font-weight: 500;
   transition: var(--transition); border: 1px solid transparent;
 }
-.ctx-item:hover { background: var(--surface-hover); border-color: var(--border); transform: translateX(3px); }
-.ctx-item svg { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; }
+.ctx-item:hover, .ctx-item.active {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.18), rgba(124, 92, 255, 0.03));
+  border-color: rgba(124, 92, 255, 0.35); transform: translateX(3px);
+}
+.ctx-item.active { position: relative; }
+.ctx-item.active::before {
+  content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 3px;
+  background: var(--accent); border-radius: 3px; box-shadow: 0 0 12px var(--accent);
+}
+.ctx-item.active svg { color: var(--accent-hover); filter: drop-shadow(0 0 6px rgba(124, 92, 255, 0.6)); }
+.ctx-item.danger.active { background: linear-gradient(90deg, rgba(255, 71, 87, 0.16), transparent); border-color: rgba(255, 71, 87, 0.35); }
+.ctx-item.danger.active::before { background: var(--error); box-shadow: 0 0 12px var(--error); }
+.ctx-item.danger svg { color: var(--error); }
+.ctx-item svg { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; transition: var(--transition); }
 .ctx-item .key { margin-left: auto; font-size: 10px; color: var(--text-dim); background: var(--surface); padding: 2px 7px; border-radius: 6px; }

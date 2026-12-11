@@ -82,7 +82,10 @@ RegisterNUICallback('change', function(data, cb)
     cb('ok')
 end)
 
-RegisterNUICallback('back', function(_, cb)
-    SetOpen(false)
+RegisterNUICallback('back', function(data, cb)
+    local level = tonumber(data and data.level) or 0
+    if level == 0 then
+        SetOpen(false)
+    end
     cb('ok')
 end)
